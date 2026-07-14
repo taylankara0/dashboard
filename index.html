@@ -15,7 +15,7 @@
         <header>
             <div class="left">
                 <p class="title">Günaydın,</p>
-                <p class="subtitle">Bugün ... -Sisteme genel bir bakış atın.</p>  
+                <p class="subtitle">Bugün ... - Sisteme genel bir bakış atın.</p>  
             </div>
             <div class="right">
                 <button class="button">
@@ -26,39 +26,72 @@
         <main>
             <aside class="sidebar">
                     <ul>
-                        <li><a href="#"><span class="material-symbols-outlined">groups</span> 
+                        <li>
+                            <a href="#" data-title="İnsan Kaynakları Yöneticiliği">
+                                <span class="material-symbols-outlined">groups</span> 
                             <div class="menu-item">
                                 <span class="item-title">İnsan Kaynakları Yöneticiliği</span><br>
                                 <span class="item-subtitle">Çalışan puantaj takibi ve anket yönetimi</span>
                             </div>
                         </a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">check_circle</span>Kalite Güvence Yöneticiliği</a></li> 
-                        <li><a href="#"><span class="material-symbols-outlined">finance</span>
-                            <div class="menu-item">
-                                <span class="item-title">Muhasebe ve Finans Yöneticiliği</span><br>
-                                <span class="item-subtitle">Cari, finans ve e-mutabakat işlemleri</span>
-                            </div>
+                        <li>
+                            <a href="#" data-title="Kalite Güvence Yöneticiliği">
+                                <span class="material-symbols-outlined">check_circle</span>Kalite Güvence Yöneticiliği</a></li> 
+                        <li>
+                            <a href="#" data-title="Muhasebe ve Finans Yöneticiliği">
+                                <span class="material-symbols-outlined">finance</span>
+                            
+                                <div class="menu-item">
+                                    <span class="item-title">Muhasebe ve Finans Yöneticiliği</span><br>
+                                    <span class="item-subtitle">Cari, finans ve e-mutabakat işlemleri</span>
+                                </div>
                         </a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">folder</span>Proje Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">trending_up</span>Satış ve Pazarlama Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">flight_takeoff</span>Savunma ve Havacılık Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">computer</span>Sistem Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">factory</span>Tesis Bakım Onarım Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">local_shipping</span>Üretim Planlama Satın Alma ve Lojistik Yöneticiliği</a></li>
-                        <li><a href="#"><span class="material-symbols-outlined">warehouse</span>Üretim Yöneticiliği</a></li>                         
+                        <li>
+                            <a href="#" data-title="Proje Yöneticiliği">
+                                <span class="material-symbols-outlined">folder</span>Proje Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Satış ve Pazarlama Yöneticiliği">
+                                <span class="material-symbols-outlined">trending_up</span>Satış ve Pazarlama Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Savunma ve Havacılık Yöneticiliği">
+                                <span class="material-symbols-outlined">flight_takeoff</span>Savunma ve Havacılık Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Sistem Yöneticiliği">
+                                <span class="material-symbols-outlined">computer</span>Sistem Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Tesis Bakım Onarım Yöneticiliği">
+                                <span class="material-symbols-outlined">factory</span>Tesis Bakım Onarım Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Üretim Planlama Satın Alma ve Lojistik Yöneticiliği">
+                                <span class="material-symbols-outlined">local_shipping</span>Üretim Planlama Satın Alma ve Lojistik Yöneticiliği</a></li>
+                        <li>
+                            <a href="#" data-title="Üretim Yöneticiliği">
+                                <span class="material-symbols-outlined">warehouse</span>Üretim Yöneticiliği</a></li>                         
                     </ul>
             </aside> 
             
             <section class="content">
+                <div class="content-panel">
 
+                    <div class="panel-header">
+                        <h2 id="panel-title">İnsan Kaynakları Yöneticiliği</h2>
+                    </div>
+
+                    <div id="panel-content">
+                        
+                    </div>
+                </div>
             </section>
 
             
             <aside class="notifications">
-                <h4>
-                    <span class="material-symbols-outlined">notifications</span>
-                    Bildirimler
-                </h4>
+                <div class="panel-header">
+                    <h4>
+                        <span class="material-symbols-outlined">notifications</span>
+                        Bildirimler
+                    </h4>
+                </div>
+                
 
                 <div class="notifications-body">
                     <span class="material-symbols-outlined">info</span>
@@ -66,5 +99,21 @@
                 </div>
             </aside>
         </main>
+        <script>
+const menuItems = document.querySelectorAll(".sidebar a");
+const panelTitle = document.getElementById("panel-title");
+
+menuItems.forEach(item => {
+    item.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        document .querySelectorAll(".sidebar li").forEach(li => {li.classList.remove("active");});
+
+        this.parentElement.classList.add("active");
+
+        panelTitle.textContent = this.dataset.title;
+    });
+});
+</script>
     </body>
 </html>
