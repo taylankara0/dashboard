@@ -11,18 +11,46 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
         <link rel="stylesheet" href="css/style.css">
     </head>
+
     <body>
         <header>
             <div class="left">
-                <p class="title">Günaydın,</p>
-                <p class="subtitle">Bugün ... - Sisteme genel bir bakış atın.</p>  
+                <p class="title" id="greeting"></p>
+                <p class="subtitle">
+                    Bugün <span id="current-date"></span> - Sisteme genel bir bakış atın.</p>  
             </div>
             <div class="right">
-                <button class="button">
-                    <span class="material-symbols-outlined">bolt</span>Hızlı Başlangıç
-                </button>            
+                <button class="button" id="theme-button" type="button">
+                    <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+                    <span id="theme-text">Gece Modu</span>
+                    </button>
+                
+            <div class="quick-actions">
+                <button
+                    class="button"
+                    id="quick-actions-button"
+                    type="button"
+                    aria-expanded="false"
+                >
+                    <span class="material-symbols-outlined">bolt</span>
+                    Hızlı İşlemler
+                </button>
+
+                <div class="quick-actions-menu" id="quick-actions-menu">
+                    <button type="button">
+                        <span class="material-symbols-outlined">person_add</span>
+                        Yeni görev oluştur
+                    </button>
+
+                    <button type="button">
+                        <span class="material-symbols-outlined">person_add</span>
+                        Yeni kayıt oluştur
+                    </button>
+                </div>
+            </div>
             </div>
         </header>
+
         <main>
             <aside class="sidebar">
                     <ul>
@@ -78,8 +106,78 @@
                     </div>
 
                     <div id="panel-content">
+                        <div class="dashboard-grid">
+
+                            <div class="module-card">
+                                <div class="module-header">
+                                    <span class="material-symbols-outlined">groups</span>
+                                        Modül 1
+                                    </div>    
+
+                                    <div class="module-body">
+
+                                    </div>
+                                </div>
+
+                                <div class="module-card">
+                                    <div class="module-header">
+                                        <span class="material-symbols-outlined">groups</span>
+                                        Modül 2
+                                    </div>
+
+                                    <div class="module-body">
+
+                                    </div>    
+                                </div>
+                                
+                                <div class="module-card">
+                                    <div class="module-header">
+                                        <span class="material-symbols-outlined">groups</span>
+                                        Modül 3
+                                    </div>    
+
+                                    <div class="module-body">
+
+                                    </div>
+                                </div>
+
+                                <div class="module-card">
+                                    <div class="module-header">
+                                        <span class="material-symbols-outlined">groups</span>
+                                        Modül 4
+                                    </div>    
+
+                                    <div class="module-body">
+
+                                    </div>
+                                </div>
+
+                                <div class="module-card">
+                                    <div class="module-header">
+                                        <span class="material-symbols-outlined">groups</span>
+                                        Modül 5
+                                    </div>
+
+                                    <div class="module-body">
+
+                                    </div>
+                                </div>
+
+                                <div class="module-card">
+                                    <div class="module-header">
+                                        <span class="material-symbols-outlined">groups</span>
+                                        Modül 6
+                                    </div>
+
+                                    <div class="module-body">
+
+                                    </div>
+                                </div>
+
+                        </div>
                         
                     </div>
+
                 </div>
             </section>
 
@@ -95,25 +193,172 @@
 
                 <div class="notifications-body">
                     <span class="material-symbols-outlined">info</span>
-                    <p>Yeni bildiriminiz bulunmuyor.</p> 
+                    <p>Yeni bir izin talebi oluşturuldu.</p> 
+                </div>
+
+                <div class="notifications-body">
+                    <span class="material-symbols-outlined">info</span>
+                    <p>Bekleyen 3 kalite kontrol kaydı bulunuyor.</p> 
+                </div>
+
+                <div class="notifications-body">
+                    <span class="material-symbols-outlined">info</span>
+                    <p>Bir ödeme işlemi onay bekliyor.</p> 
                 </div>
             </aside>
         </main>
         <script>
-const menuItems = document.querySelectorAll(".sidebar a");
-const panelTitle = document.getElementById("panel-title");
+const menuItems= document.querySelectorAll(".sidebar a");
+const panelTitle= document.getElementById("panel-title");
+const contentPanel= document.querySelector(".content-panel");
+
+
+const contentSection=document.querySelector(".content");
+const notificationsPanel=document.querySelector(".notifications");
+const mobileScreen=window.matchMedia("(max-width: 768px)");
+
+const mobileContentSlot=document.createElement("li");
+mobileContentSlot.classList.add("mobile-content-slot");
+
 
 menuItems.forEach(item => {
     item.addEventListener("click", function (e) {
         e.preventDefault();
 
+        const clickedItem=this.parentElement;
+
+        const sameItemIsOpen=
+            mobileScreen.matches &&
+            clickedItem.classList.contains("active") &&
+            mobileContentSlot.isConnected;
+        
+            if(sameItemIsOpen){
+                mobileContentSlot.remove();
+                clickedItem.classList.remove("active");
+                return;
+            }
+
         document .querySelectorAll(".sidebar li").forEach(li => {li.classList.remove("active");});
 
-        this.parentElement.classList.add("active");
+        clickedItem.classList.add("active")
 
-        panelTitle.textContent = this.dataset.title;
+        if(mobileScreen.matches){
+            clickedItem.insertAdjacentElement(
+                "afterend",
+                mobileContentSlot
+            );
+
+            mobileContentSlot.appendChild(contentSection);
+        }
+
+        contentPanel.classList.add("panel-changing");
+        
+        setTimeout(() => {
+            panelTitle.textContent = this.dataset.title;
+
+            contentPanel.classList.remove("panel-changing");
+        }, 220);
+
     });
 });
-</script>
+
+const dateElement= document.getElementById("current-date");
+
+const today= new Date();
+
+const options={
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+};
+
+dateElement.textContent= today.toLocaleDateString("tr-TR", options);
+
+const greetingElement = document.getElementById("greeting");
+const hour = new Date().getHours();
+
+let greeting = "";
+
+if (hour >= 5 && hour < 12) {
+    greeting = "Günaydın,";
+}
+else if (hour >= 12 && hour < 18) {
+    greeting = "İyi Günler,";
+}
+else if (hour >= 18 && hour < 22) {
+    greeting = "İyi Akşamlar,";
+}
+else {
+    greeting = "İyi Geceler,";
+}
+
+greetingElement.textContent = greeting;
+
+const themeButton=document.getElementById("theme-button");
+const themeIcon=document.getElementById("theme-icon");
+const themeText=document.getElementById("theme-text");
+
+const savedTheme=localStorage.getItem("theme");
+
+if(savedTheme=="dark"){
+    document.body.classList.add("dark");
+    themeIcon.textContent="light_mode";
+    themeText.textContent="Gündüz Modu";
+}
+themeButton.addEventListener("click", ()=>{
+    document.body.classList.toggle("dark");
+
+    const isDark=document.body.classList.contains("dark");
+
+    themeIcon.textContent=isDark ? "light_mode":"dark_mode";
+    themeText.textContent=isDark ? "Gündüz Modu":"Gece Modu";
+
+    localStorage.setItem("theme", isDark ? "dark":"light");
+});
+
+
+function restoreDesktopContent(){
+    if(!mobileScreen.matches){
+        document
+            .querySelector("main")
+            .insertBefore(contentSection, notificationsPanel);
+        
+            mobileContentSlot.remove();
+    }
+}
+
+mobileScreen.addEventListener("change", restoreDesktopContent);
+
+const quickActionsButton=
+    document.getElementById("quick-actions-button");
+
+const quickActionsMenu=
+    document.getElementById("quick-actions-menu");
+
+quickActionsButton.addEventListener("click", function(event){
+    event.stopPropagation();
+
+    quickActionsMenu.classList.toggle("open");
+
+    const isOpen=
+        quickActionsMenu.classList.contains("open");
+
+    quickActionsButton.setAttribute(
+        "aria-expanded",
+        isOpen
+    );
+});
+
+document.addEventListener("click", function(event){
+    if(!event.target.closest(".quick-actions")){
+        quickActionsMenu.classList.remove("open");
+        quickActionsButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+});
+
+        </script>
     </body>
 </html>
